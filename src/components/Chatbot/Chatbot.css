@@ -1,0 +1,128 @@
+.chatbot-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 999;
+  transition: all 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* Floating Button */
+.chatbot-button {
+  background: #2596be;
+  color: white;
+  font-size: 24px;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.chatbot-container.open .chatbot-button {
+  transform: scale(1.1);
+}
+
+/* Chat Window */
+.chat-window {
+  width: 320px;
+  height: 400px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideIn 0.3s ease forwards;
+}
+
+.chat-header {
+  background: #2596be;
+  color: white;
+  padding: 12px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Messages */
+.chat-body {
+  flex: 1;
+  padding: 10px;
+  font-size: 14px;
+  color: #333;
+  overflow-y: auto;
+  background: #f9f9f9;
+}
+
+.user-msg,
+.ai-msg {
+  max-width: 80%;
+  padding: 10px 14px;
+  margin: 6px 0;
+  border-radius: 12px;
+  word-wrap: break-word;
+  line-height: 1.4;
+}
+
+.user-msg {
+  background-color: #2596be;
+  color: #fff;
+  margin-left: auto;
+  border-bottom-right-radius: 2px;
+}
+
+.ai-msg {
+  background-color: #e1e1e1;
+  color: #333;
+  margin-right: auto;
+  border-bottom-left-radius: 2px;
+}
+
+/* Input Area */
+.chat-input {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  border-top: 1px solid #ddd;
+  background: #fff;
+}
+.chat-input textarea {
+  flex: 1;
+  resize: none;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 14px;
+  outline: none;
+}
+.chat-input button {
+  background: #2596be;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  padding: 0 14px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.chat-input button:hover {
+  background: #207a99;
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
