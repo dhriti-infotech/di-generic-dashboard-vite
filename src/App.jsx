@@ -32,7 +32,7 @@ function App() {
             className={`tab-button ${activeTab === "tab3" ? "active" : ""}`}
             onClick={() => setActiveTab("tab3")}
           >
-            Enter PathShaala
+            Enter dev version PathShaala
           </button>
         </div>
 
