@@ -3,24 +3,17 @@
   height: 100vh;
   background-color: #ffffff;
   font-family: "Segoe UI", Arial, sans-serif;
-  overflow: hidden;
 }
 
 /* Sidebar */
 .sidebar {
   width: 260px;
-  background-color: white;
+  background-color: #ffffff;
   color: #2596be;
   display: flex;
   flex-direction: column;
   padding: 15px;
-}
-
-.sidebar h2 {
-  margin-bottom: 15px;
-  font-size: 20px;
-  font-weight: bold;
-  color: #2596be;
+  border-right: 1px solid #e2e8f0;
 }
 
 .new-chat-btn {
@@ -49,13 +42,14 @@
   border-radius: 8px;
   margin-bottom: 8px;
   cursor: pointer;
-  background-color: #1a1a1a;
+  background-color: #f1f5f9;
   font-size: 14px;
   transition: 0.2s ease-in-out;
+  color: #111;
 }
 
 .chat-item:hover {
-  background-color: #333333;
+  background-color: #e2e8f0;
 }
 
 .chat-item.active {
@@ -69,37 +63,33 @@
   display: flex;
   flex-direction: column;
   background: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 2px 12px rgba(63, 81, 181, 0.10);
-  min-height: 500px;
   height: 100vh;
   position: relative;
 }
 
+/* Messages */
 .messages {
   flex-grow: 1;
   padding: 20px;
   overflow-y: auto;
-  scroll-behavior: smooth;
   background: #fff;
   color: #222;
   font-size: 15px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(63,81,181,0.08);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  min-height: 0;
-  max-height: calc(100vh - 80px); /* Ensures input bar is always visible */
+  justify-content: flex-start;
+  scroll-behavior: smooth;
 }
 
+/* Single Message */
 .message {
   max-width: 70%;
   padding: 12px 16px;
-  margin: 8px 0;
+  margin: 6px 0;
   border-radius: 12px;
   line-height: 1.4;
   font-size: 15px;
+  word-wrap: break-word;
 }
 
 .message.user {
@@ -138,12 +128,12 @@
 }
 
 .input-bar input:focus {
-  border-color: #3f51b5;
-  box-shadow: 0 0 4px rgba(63, 81, 181, 0.2);
+  border-color: #2596be;
+  box-shadow: 0 0 4px rgba(37, 150, 190, 0.2);
 }
 
 .input-bar button {
-  background: #3f51b5;
+  background: #2596be;
   color: white;
   border: none;
   padding: 12px 20px;
@@ -156,5 +146,5 @@
 }
 
 .input-bar button:hover {
-  background: #283593;
+  background: #1e7da0;
 }

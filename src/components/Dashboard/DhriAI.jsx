@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import "./DhriAI.css";
 
 const DhriAI = () => {
@@ -12,6 +12,46 @@ const DhriAI = () => {
   ]);
   const [activeChatId, setActiveChatId] = useState(1);
 
+  const messagesEndRef = useRef(null);
+
+  // Auto-scroll to bottom when messages change
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
+
+
+
+// Gemini direct call (old code)
+/*
+const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent", {
+method: "POST",
+headers: {
+
+
+"Content-Type": "application/json",
+"X-goog-api-key": "AIzaSyADq3ioyOV0f_NRQtpsOIxkt41ofAGcYbw",
+},
+body: JSON.stringify({
+contents: [
+{ parts: [{ text: userMsg.text }] }
+]
+}),
+});
+if (!response.ok) {
+let errorMsg = `Error: ${response.status} ${response.statusText}`;
+if (response.status === 404) {
+errorMsg = "Error: Gemini API endpoint or model not found. Check your API key and endpoint.";
+}
+setMessages((prev) => [...prev, { sender: "ai", text: errorMsg }]);
+setLoading(false);
+return;
+}
+const data = await response.json();
+const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "Sorry, I couldn't get a response.";
+setMessages((prev) => [...prev, { sender: "ai", text: aiText }]);
+*/
+
+
   const handleSend = async () => {
     if (!input.trim()) return;
     const userMsg = { sender: "user", text: input };
@@ -19,32 +59,28 @@ const DhriAI = () => {
     setLoading(true);
     setInput("");
     try {
-      const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent", {
+      const backendUrl = `http://localhost:8080/api/moderator/query`;
+      const response = await fetch(backendUrl, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-goog-api-key": "AIzaSyADq3ioyOV0f_NRQtpsOIxkt41ofAGcYbw",
-        },
-        body: JSON.stringify({
-          contents: [
-            { parts: [{ text: userMsg.text }] }
-          ]
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: userMsg.text })
       });
       if (!response.ok) {
         let errorMsg = `Error: ${response.status} ${response.statusText}`;
-        if (response.status === 404) {
-          errorMsg = "Error: Gemini API endpoint or model not found. Check your API key and endpoint.";
-        }
         setMessages((prev) => [...prev, { sender: "ai", text: errorMsg }]);
         setLoading(false);
         return;
       }
-      const data = await response.json();
-      const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "Sorry, I couldn't get a response.";
-      setMessages((prev) => [...prev, { sender: "ai", text: aiText }]);
+      const aiText = await response.text();
+      setMessages((prev) => [
+        ...prev,
+        { sender: "ai", text: aiText || "Sorry, I couldn't get a response." }
+      ]);
     } catch (err) {
-      setMessages((prev) => [...prev, { sender: "ai", text: "Error: Unable to fetch response." }]);
+      setMessages((prev) => [
+        ...prev,
+        { sender: "ai", text: "Error: Unable to fetch response." }
+      ]);
     }
     setLoading(false);
   };
@@ -60,8 +96,9 @@ const DhriAI = () => {
     <div className="dhriAI-container">
       {/* Sidebar */}
       <aside className="sidebar">
-{/*         <h2>DhriAI</h2> */}
-        <button className="new-chat-btn" onClick={handleNewChat}>+ New Chat</button>
+        <button className="new-chat-btn" onClick={handleNewChat}>
+          + New Chat
+        </button>
         <div className="chat-history">
           {chatHistory.map((chat) => (
             <div
@@ -79,26 +116,24 @@ const DhriAI = () => {
       <div className="chat-section">
         <div className="messages">
           {messages.map((msg, index) => (
-            <div
-              key={index}
-              className={`message ${msg.sender === "user" ? "user" : "ai"}`}
-            >
+            <div key={index} className={`message ${msg.sender}`}>
               {msg.text}
             </div>
           ))}
+          <div ref={messagesEndRef} />
         </div>
 
-        {/* Input Section */}
+        {/* Input */}
         <div className="input-bar">
           <input
             type="text"
-            placeholder="Type your message..."
+            placeholder="Ask DhriAI..."
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleSend()}
           />
           <button onClick={handleSend} disabled={loading || !input.trim()}>
-            Send
+            {loading ? "..." : "Send"}
           </button>
         </div>
       </div>
