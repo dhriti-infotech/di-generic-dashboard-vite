@@ -7,9 +7,9 @@ const Header = () => {
   return (
     <header className="app-header">
       <div className="header-left">
-        <img src={logo} alt="Logo" className="logo" />
+{/*         <img src={logo} alt="Logo" className="logo" /> */}
         <span className="title">
-          Dhriti Infotech
+{/*           Dhriti Infotech */}
           <img src={cutekid} alt="Separator" className="separator-icon" />
           PathShaala
           <span className="ex"></span>

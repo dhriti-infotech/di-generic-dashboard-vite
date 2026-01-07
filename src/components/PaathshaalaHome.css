@@ -1,0 +1,117 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: #0b1220;
+}
+.bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.02) contrast(1.03);
+  will-change: transform;
+  animation: bgPan 40s linear infinite;
+  z-index: 0;
+}
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.02), rgba(0,0,0,0.28));
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.drift {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-repeat: repeat;
+  background-size: 120px;
+  opacity: 0.06;
+  filter: blur(6px) saturate(0.6);
+  transform-origin: center;
+  animation: driftMove 18s linear infinite;
+  mix-blend-mode: screen;
+}
+.center {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  display: flex;
+  gap: 28px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+.logo {
+  width: clamp(140px, 22vw, 360px);
+  aspect-ratio: 1/1;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: drop-shadow(0 12px 30px rgba(0,0,0,0.5));
+  will-change: transform, filter;
+  animation: floatY 6s ease-in-out infinite, logoPulse 3.6s ease-in-out infinite;
+  margin: 0 auto;
+}
+.title {
+  font-weight: 600;
+  font-size: clamp(20px, 3.5vw, 36px);
+  color: #fff;
+  letter-spacing: 0.2px;
+  text-shadow: 0 6px 24px rgba(0,0,0,0.45);
+  margin-top: 6px;
+}
+.subtitle {
+  font-weight: 300;
+  font-size: clamp(12px, 1.4vw, 16px);
+  opacity: 0.9;
+  margin-top: 6px;
+  color: rgba(255,255,255,0.95);
+}
+.content-area {
+  position: relative;
+  z-index: 5;
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  display: flex;
+  gap: 28px;
+  justify-content: center;
+  margin-top: 48vh;
+  transform: translateY(-50%);
+}
+.card {
+  background: #206385;
+  color: #fff;
+  padding: 28px 36px;
+  border-radius: 12px;
+  width: 320px;
+  box-shadow: 0 10px 30px rgba(3,12,22,0.12);
+  text-align: left;
+  cursor: pointer;
+}
+@keyframes bgPan {
+  0% { transform: scale(1.02) translateX(0) translateY(0); }
+  50% { transform: scale(1.05) translateX(-3%) translateY(-1.8%); }
+  100% { transform: scale(1.02) translateX(0) translateY(0); }
+}
+@keyframes driftMove {
+  0% { background-position: 0 0; transform: translateX(0) translateY(0) rotate(0deg); opacity: 0.06; }
+  50% { background-position: -800px 200px; transform: translateX(-2%) translateY(-1%) rotate(-6deg); opacity: 0.08; }
+  100% { background-position: 0 0; transform: translateX(0) translateY(0) rotate(0deg); opacity: 0.06; }
+}
+@keyframes floatY {
+  0% { transform: translateY(-6px); }
+  50% { transform: translateY(8px); }
+  100% { transform: translateY(-6px); }
+}
+@keyframes logoPulse {
+  0% { filter: drop-shadow(0 14px 40px rgba(0,0,0,0.55)) brightness(1); transform: scale(1); }
+  50% { filter: drop-shadow(0 30px 80px rgba(0,0,0,0.6)) brightness(1.03); transform: scale(1.02); }
+  100% { filter: drop-shadow(0 14px 40px rgba(0,0,0,0.55)) brightness(1); transform: scale(1); }
+}
